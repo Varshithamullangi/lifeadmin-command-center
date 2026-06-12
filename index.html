@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Life Admin Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <div class="brand">
+          <span class="brand-mark">LA</span>
+          <div>
+            <strong>LifeAdmin</strong>
+            <span>Command Center</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Sections">
+          <button class="nav-item active" data-panel="dashboard">
+            <span>Overview</span>
+            <strong>12</strong>
+          </button>
+          <button class="nav-item" data-panel="inbox">
+            <span>Inbox</span>
+            <strong>5</strong>
+          </button>
+          <button class="nav-item" data-panel="documents">
+            <span>Documents</span>
+            <strong>18</strong>
+          </button>
+          <button class="nav-item" data-panel="renewals">
+            <span>Renewals</span>
+            <strong>7</strong>
+          </button>
+          <button class="nav-item" data-panel="money">
+            <span>Money</span>
+            <strong>9</strong>
+          </button>
+          <button class="nav-item" data-panel="deleted">
+            <span>Recently Deleted</span>
+            <strong id="deletedCount">0</strong>
+          </button>
+        </nav>
+
+        <div class="side-note">
+          <span class="dot"></span>
+          <p>Next best action: renew car insurance before the quote expires.</p>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="dateLabel">Tuesday, May 12</p>
+            <h1 id="pageTitle">Today’s admin load is manageable.</h1>
+          </div>
+          <button class="primary-action" id="captureBtn">Capture messy note</button>
+        </header>
+
+        <section class="hero-grid" aria-label="Status summary">
+          <article class="status-card urgent">
+            <span id="statOneLabel">Needs attention</span>
+            <strong id="statOneValue">4</strong>
+            <p id="statOneCopy">Deadlines, renewals, and unresolved asks due this week.</p>
+          </article>
+          <article class="status-card calm">
+            <span id="statTwoLabel">Protected</span>
+            <strong id="statTwoValue">83%</strong>
+            <p id="statTwoCopy">Essential records have owners, dates, and recovery paths.</p>
+          </article>
+          <article class="status-card money">
+            <span id="statThreeLabel">Leak watch</span>
+            <strong id="statThreeValue">$46</strong>
+            <p id="statThreeCopy">Potential monthly waste from forgotten subscriptions.</p>
+          </article>
+        </section>
+
+        <section class="workspace">
+          <div class="main-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow" id="boardEyebrow">Operations Board</p>
+                <h2 id="boardTitle">Active life workflows</h2>
+              </div>
+              <div class="filter-group" id="filterGroup" aria-label="Task filters">
+                <button class="filter-pill active" data-filter="all">All</button>
+                <button class="filter-pill" data-filter="urgent">Urgent</button>
+                <button class="filter-pill" data-filter="waiting">Waiting</button>
+                <button class="filter-pill" data-filter="money">Money</button>
+              </div>
+            </div>
+
+            <div class="task-list" id="taskList"></div>
+            <div class="document-vault hidden" id="documentVault"></div>
+            <div class="document-vault hidden" id="renewalVault"></div>
+            <div class="document-vault hidden" id="deletedVault"></div>
+          </div>
+
+          <aside class="assistant-panel">
+            <div class="form-panel" id="taskFormPanel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">New Task</p>
+                  <h2>Add life-admin item</h2>
+                </div>
+              </div>
+              <form class="task-form" id="taskForm">
+                <label>
+                  <span>Title</span>
+                  <input id="taskTitle" type="text" placeholder="Ask landlord about lease renewal" required />
+                </label>
+                <div class="form-grid">
+                  <label>
+                    <span>Category</span>
+                    <select id="taskCategory">
+                      <option>Housing</option>
+                      <option>Document</option>
+                      <option>Renewal</option>
+                      <option>Money</option>
+                      <option>Health</option>
+                      <option>Finance</option>
+                      <option>Other</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Status</span>
+                    <select id="taskStatus">
+                      <option value="waiting">Waiting</option>
+                      <option value="urgent">Urgent</option>
+                      <option value="money">Money</option>
+                      <option value="normal">Normal</option>
+                    </select>
+                  </label>
+                </div>
+                <label>
+                  <span>Due</span>
+                  <input id="taskDue" type="text" placeholder="Waiting for reply" />
+                </label>
+                <label>
+                  <span>Notes</span>
+                  <textarea
+                    id="taskNotes"
+                    rows="3"
+                    placeholder="Waiting on renewal terms, rent increase, and signature deadline."
+                  ></textarea>
+                </label>
+                <button class="secondary-action" type="submit">Add task</button>
+              </form>
+            </div>
+
+            <div class="form-panel hidden" id="documentFormPanel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">New Document</p>
+                  <h2>Add vault record</h2>
+                </div>
+              </div>
+              <form class="task-form" id="documentForm">
+                <label>
+                  <span>Document</span>
+                  <input id="documentName" type="text" placeholder="Passport scan" required />
+                </label>
+                <div class="form-grid">
+                  <label>
+                    <span>Type</span>
+                    <select id="documentType">
+                      <option>Identity</option>
+                      <option>Housing</option>
+                      <option>Insurance</option>
+                      <option>Finance</option>
+                      <option>Health</option>
+                      <option>Warranty</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Status</span>
+                    <select id="documentStatus">
+                      <option value="missing">Missing backup</option>
+                      <option value="safe">Safe</option>
+                      <option value="expiring">Expiring soon</option>
+                    </select>
+                  </label>
+                </div>
+                <label>
+                  <span>Expires</span>
+                  <input id="documentExpiry" type="text" placeholder="June 2028" />
+                </label>
+                <label>
+                  <span>Backup location</span>
+                  <input id="documentBackup" type="text" placeholder="Google Drive / Life Admin / IDs" />
+                </label>
+                <label>
+                  <span>Next action</span>
+                  <textarea
+                    id="documentAction"
+                    rows="3"
+                    placeholder="Upload a clear scan and share emergency access."
+                  ></textarea>
+                </label>
+                <button class="secondary-action" type="submit">Add document</button>
+              </form>
+            </div>
+
+            <div class="form-panel hidden" id="renewalFormPanel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">New Renewal</p>
+                  <h2>Add radar item</h2>
+                </div>
+              </div>
+              <form class="task-form" id="renewalForm">
+                <label>
+                  <span>Renewal item</span>
+                  <input id="renewalName" type="text" placeholder="Car insurance quote" required />
+                </label>
+                <div class="form-grid">
+                  <label>
+                    <span>Category</span>
+                    <select id="renewalCategory">
+                      <option>Insurance</option>
+                      <option>Housing</option>
+                      <option>Identity</option>
+                      <option>Subscription</option>
+                      <option>Health</option>
+                      <option>Finance</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Risk</span>
+                    <select id="renewalRisk">
+                      <option value="high">High</option>
+                      <option value="medium">Medium</option>
+                      <option value="low">Low</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    <span>Due</span>
+                    <input id="renewalDue" type="text" placeholder="May 30" />
+                  </label>
+                  <label>
+                    <span>Days left</span>
+                    <input id="renewalDays" type="text" placeholder="7" />
+                  </label>
+                </div>
+                <label>
+                  <span>Next action</span>
+                  <textarea
+                    id="renewalAction"
+                    rows="3"
+                    placeholder="Compare new premium with old policy and save confirmation."
+                  ></textarea>
+                </label>
+                <button class="secondary-action" type="submit">Add renewal</button>
+              </form>
+            </div>
+
+            <div class="panel-header compact">
+              <div>
+                <p class="eyebrow">AI Triage</p>
+                <h2>Messy note parser</h2>
+              </div>
+            </div>
+            <textarea
+              id="noteInput"
+              rows="6"
+              placeholder="Paste a messy reminder, email, receipt note, or deadline here..."
+            ></textarea>
+            <button class="secondary-action" id="parseBtn">Turn note into actions</button>
+            <div class="parsed-output" id="parsedOutput">
+              <span>Example output will appear here.</span>
+            </div>
+          </aside>
+        </section>
+
+        <section class="insight-band" id="insightBand" aria-label="Command center modules">
+          <article>
+            <span class="module-icon">01</span>
+            <h3>Document Vault</h3>
+            <p>Track IDs, leases, policies, certificates, receipts, warranties, and where each backup lives.</p>
+          </article>
+          <article>
+            <span class="module-icon">02</span>
+            <h3>Renewal Radar</h3>
+            <p>Catch renewals before the panic window: insurance, licenses, contracts, subscriptions, and forms.</p>
+          </article>
+          <article>
+            <span class="module-icon">03</span>
+            <h3>Decision Trail</h3>
+            <p>Keep the reason behind important choices so future you can understand what past you decided.</p>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
